@@ -2,13 +2,10 @@
 name = "dml-scripts"
 version = "0.1.0"
 description = "解体業者データの収集スクリプト（scripts/）"
-# pandas 1.5.3 のビルド済みパッケージがあるのは 3.11 まで
-requires-python = "==3.11.*"
+requires-python = ">=3.11"
 dependencies = [
   "requests==2.31.0",
   "beautifulsoup4==4.12.3",
-  "lxml==4.9.4",
-  "pandas==1.5.3",
 ]
 
 [dependency-groups]
@@ -20,8 +17,6 @@ dev = [
 
 [tool.uv]
 package = false
-# pandas 1.5.3 は numpy 2 系では import できない
-constraint-dependencies = ["numpy<2"]
 
 [tool.ruff]
 line-length = 100
