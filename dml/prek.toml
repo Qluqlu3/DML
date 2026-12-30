@@ -1,0 +1,20 @@
+# git フック。このフォルダ（dml/）で実行され、このフォルダの依存（biome・ruff 等）と設定を使う。
+# 自動修正が入るとコミットは止まるので、内容を見て git add し直す。
+default_install_hook_types = ["pre-commit", "pre-push"]
+
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "biome", name = "biome (ts/js/json/css)", language = "system", entry = "pnpm exec biome check --write --error-on-warnings --no-errors-on-unmatched", files = '\.(ts|tsx|js|jsx|mjs|json|css)$', stages = ["pre-commit"] },
+  { id = "ruff-check", name = "ruff check (python)", language = "system", entry = "uv run ruff check --fix", files = '^scripts/.*\.py$', stages = ["pre-commit"] },
+  { id = "ruff-format", name = "ruff format (python)", language = "system", entry = "uv run ruff format", files = '^scripts/.*\.py$', stages = ["pre-commit"] },
+  { id = "typos", name = "typos", language = "system", entry = "uv run typos --force-exclude", stages = ["pre-commit"] },
+
+  { id = "lint", name = "lint", language = "system", entry = "pnpm run lint", pass_filenames = false, always_run = true, stages = ["pre-push"] },
+  { id = "format-check", name = "format:check", language = "system", entry = "pnpm run format:check", pass_filenames = false, always_run = true, stages = ["pre-push"] },
+  { id = "typecheck", name = "typecheck", language = "system", entry = "pnpm run typecheck", pass_filenames = false, always_run = true, stages = ["pre-push"] },
+  { id = "lint-py", name = "lint:py", language = "system", entry = "pnpm run lint:py", pass_filenames = false, always_run = true, stages = ["pre-push"] },
+  { id = "format-py-check", name = "format:py:check", language = "system", entry = "pnpm run format:py:check", pass_filenames = false, always_run = true, stages = ["pre-push"] },
+  { id = "typecheck-py", name = "typecheck:py", language = "system", entry = "pnpm run typecheck:py", pass_filenames = false, always_run = true, stages = ["pre-push"] },
+  { id = "spellcheck", name = "spellcheck", language = "system", entry = "pnpm run spellcheck", pass_filenames = false, always_run = true, stages = ["pre-push"] },
+]

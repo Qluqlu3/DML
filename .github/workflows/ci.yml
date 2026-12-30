@@ -37,11 +37,30 @@ jobs:
 
       - run: pnpm run lint
 
-      - run: pnpm run lint:css
-
       - run: pnpm run format:check
 
       - run: pnpm run typecheck
+
+  python:
+    name: Python & Spellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: 0.14.0
+          working-directory: dml
+
+      - run: uv sync --locked
+
+      - run: uv run ruff check .
+
+      - run: uv run ruff format --check .
+
+      - run: uv run ty check
+
+      - run: uv run typos ..
 
   build:
     name: Build

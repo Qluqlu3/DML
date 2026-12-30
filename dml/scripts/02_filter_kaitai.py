@@ -27,9 +27,9 @@ data/processed/kaitai_from_houjin.csv に保存するスクリプト。
  ...
 """
 
-import os
-import glob
 import csv
+import glob
+import os
 
 RAW_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "raw", "houjin_all")
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "processed")
@@ -86,16 +86,18 @@ def process_csv_file(csv_path: str, writer: csv.DictWriter, counter: list[int]) 
                 if not is_kaitai(name):
                     continue
 
-                writer.writerow({
-                    "corporate_number": corporate_number,
-                    "name": name,
-                    "furigana": furigana,
-                    "prefecture_name": prefecture_name,
-                    "city_name": city_name,
-                    "street_number": street_number,
-                    "post_code": post_code,
-                    "source": "houjin_bangou",
-                })
+                writer.writerow(
+                    {
+                        "corporate_number": corporate_number,
+                        "name": name,
+                        "furigana": furigana,
+                        "prefecture_name": prefecture_name,
+                        "city_name": city_name,
+                        "street_number": street_number,
+                        "post_code": post_code,
+                        "source": "houjin_bangou",
+                    }
+                )
                 counter[0] += 1
     except Exception as e:
         print(f"  [WARN] Error processing {csv_path}: {e}")

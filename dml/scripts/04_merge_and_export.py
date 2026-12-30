@@ -8,9 +8,9 @@
   data/processed/summary.txt
 """
 
-import os
 import csv
 import json
+import os
 from collections import defaultdict
 
 PROCESSED_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "processed")
@@ -40,12 +40,12 @@ def normalize_name(name: str) -> str:
     """法人名の表記ゆれを吸収（スペース除去・全角統一）"""
     return (
         name.replace("　", "")
-            .replace(" ", "")
-            .replace("（株）", "株式会社")
-            .replace("(株)", "株式会社")
-            .replace("（有）", "有限会社")
-            .replace("(有)", "有限会社")
-            .strip()
+        .replace(" ", "")
+        .replace("（株）", "株式会社")
+        .replace("(株)", "株式会社")
+        .replace("（有）", "有限会社")
+        .replace("(有)", "有限会社")
+        .strip()
     )
 
 
@@ -64,11 +64,16 @@ def load_houjin(filepath: str) -> dict[str, dict]:
                 continue
 
             key = cn if cn else f"name:{normalize_name(name)}"
-            address_full = " ".join(filter(None, [
-                row.get("prefecture_name", ""),
-                row.get("city_name", ""),
-                row.get("street_number", ""),
-            ]))
+            address_full = " ".join(
+                filter(
+                    None,
+                    [
+                        row.get("prefecture_name", ""),
+                        row.get("city_name", ""),
+                        row.get("street_number", ""),
+                    ],
+                )
+            )
             companies[key] = {
                 "corporate_number": cn,
                 "name": name,
@@ -160,7 +165,7 @@ def export(companies: dict[str, dict]) -> None:
         pref_counter[pref] += 1
 
     summary_lines = [
-        f"=== 解体業企業データ サマリー ===",
+        "=== 解体業企業データ サマリー ===",
         f"総件数: {len(company_list):,} 件",
         "",
         "【都道府県別件数】",

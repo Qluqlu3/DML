@@ -9,9 +9,10 @@
 スクレイピング前に robots.txt を確認済み。
 """
 
-import os
 import csv
+import os
 import time
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -31,6 +32,7 @@ HEADERS = {
 }
 
 # 都道府県コード（BizNav の selectbox value に対応）
+# fmt: off
 PREFECTURES = {
     "01": "北海道", "02": "青森県", "03": "岩手県", "04": "宮城県",
     "05": "秋田県", "06": "山形県", "07": "福島県", "08": "茨城県",
@@ -45,6 +47,7 @@ PREFECTURES = {
     "41": "佐賀県", "42": "長崎県", "43": "熊本県", "44": "大分県",
     "45": "宮崎県", "46": "鹿児島県", "47": "沖縄県",
 }
+# fmt: on
 
 # BizNav の解体工事業コード
 KAITAI_CODE = "28"
@@ -67,7 +70,7 @@ def check_robots(base_url: str) -> bool:
     try:
         resp = requests.get(robots_url, headers=HEADERS, timeout=10)
         if resp.status_code == 404:
-            print(f"[INFO] robots.txt not found (404) → scraping allowed")
+            print("[INFO] robots.txt not found (404) → scraping allowed")
             return True
         print(f"[INFO] robots.txt:\n{resp.text[:500]}")
         # Disallow: / が含まれる場合は中断
@@ -94,14 +97,16 @@ def get_initial_form_data(session: requests.Session) -> dict:
     return form_data
 
 
-def search_by_prefecture(session: requests.Session, pref_code: str, pref_name: str, writer: csv.DictWriter) -> int:
+def search_by_prefecture(
+    session: requests.Session, pref_code: str, pref_name: str, writer: csv.DictWriter
+) -> int:
     """指定都道府県の解体工事業許可業者を検索してページ送りで全件取得"""
     count = 0
     page = 1
 
     while True:
         post_data = {
-            "gyosyu": KAITAI_CODE,          # 解体工事業
+            "gyosyu": KAITAI_CODE,  # 解体工事業
             "todoufuken": pref_code,
             "shikuchoson": "",
             "kaisha_name": "",
@@ -151,14 +156,16 @@ def parse_result_rows(soup: BeautifulSoup, pref_name: str) -> list[dict]:
                 continue
             texts = [td.get_text(strip=True) for td in tds]
             # 典型的な列: 許可番号 | 商号名 | 所在地 | ...
-            rows.append({
-                "name": texts[1] if len(texts) > 1 else "",
-                "permit_number": texts[0] if texts else "",
-                "permit_type": "",
-                "prefecture_name": pref_name,
-                "address": texts[2] if len(texts) > 2 else "",
-                "source": "biznav",
-            })
+            rows.append(
+                {
+                    "name": texts[1] if len(texts) > 1 else "",
+                    "permit_number": texts[0] if texts else "",
+                    "permit_type": "",
+                    "prefecture_name": pref_name,
+                    "address": texts[2] if len(texts) > 2 else "",
+                    "source": "biznav",
+                }
+            )
     return rows
 
 
@@ -180,9 +187,10 @@ def main() -> None:
 
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    with requests.Session() as session, \
-         open(OUT_FILE, "w", newline="", encoding="utf-8-sig") as out_f:
-
+    with (
+        requests.Session() as session,
+        open(OUT_FILE, "w", newline="", encoding="utf-8-sig") as out_f,
+    ):
         writer = csv.DictWriter(out_f, fieldnames=OUTPUT_COLUMNS)
         writer.writeheader()
 

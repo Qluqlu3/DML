@@ -1,0 +1,37 @@
+[project]
+name = "dml-scripts"
+version = "0.1.0"
+description = "解体業者データの収集スクリプト（scripts/）"
+# pandas 1.5.3 のビルド済みパッケージがあるのは 3.11 まで
+requires-python = "==3.11.*"
+dependencies = [
+  "requests==2.31.0",
+  "beautifulsoup4==4.12.3",
+  "lxml==4.9.4",
+  "pandas==1.5.3",
+]
+
+[dependency-groups]
+dev = [
+  "ruff==0.17.8",
+  "ty==1.5.0",
+  "typos==1.53.0",
+]
+
+[tool.uv]
+package = false
+# pandas 1.5.3 は numpy 2 系では import できない
+constraint-dependencies = ["numpy<2"]
+
+[tool.ruff]
+line-length = 100
+include = ["scripts/**/*.py"]
+
+[tool.ruff.lint]
+# E/F: 基本の誤り、I: import の順番、UP: 古い書き方、B: 不具合になりやすい書き方
+select = ["E", "F", "I", "UP", "B"]
+# 行の長さは formatter に任せる（日本語の文字列は折り返せない）
+ignore = ["E501"]
+
+[tool.ty.src]
+include = ["scripts"]

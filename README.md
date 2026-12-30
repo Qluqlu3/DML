@@ -12,6 +12,6 @@ AWS 構成図シミュレーター（旧 `aws-arch-sim/`）は [Qluqlu3/cloud-ar
 
 ## 共通の設定
 
-- `.github/workflows/ci.yml`: CI（dml の lint・型チェック・ビルド）
-- `lefthook.yml`: git フック。フォルダごとのジョブで、それぞれの biome などを実行する。
+- `.github/workflows/ci.yml`: CI（dml の lint・型チェック・スペルチェック・ビルド）
+- git フックは [prek](https://prek.j178.dev/) で動かす。設定はフォルダごとの `prek.toml`（今は `dml/prek.toml`）。
   フックは `dml/` で `pnpm install` したときにインストールされる

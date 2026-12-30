@@ -48,11 +48,14 @@ HEADERS = {
     ),
 }
 
-DATA_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "processed", "kaitai_companies.json")
+DATA_FILE = os.path.join(
+    os.path.dirname(__file__), "..", "data", "processed", "kaitai_companies.json"
+)
 
 SLEEP_SEC = 1.0
 
 # 都道府県コード
+# fmt: off
 PREFECTURES = {
     "01": "北海道", "02": "青森県", "03": "岩手県", "04": "宮城県",
     "05": "秋田県", "06": "山形県", "07": "福島県", "08": "茨城県",
@@ -67,6 +70,7 @@ PREFECTURES = {
     "41": "佐賀県", "42": "長崎県", "43": "熊本県", "44": "大分県",
     "45": "宮崎県", "46": "鹿児島県", "47": "沖縄県",
 }
+# fmt: on
 
 KAITAI_CODE = "29"  # 解体工事業（新システムでは29）
 
@@ -88,7 +92,9 @@ def normalize(name: str) -> str:
     return name
 
 
-def fetch_list_by_type(session: requests.Session, pref_code: str, gyosyu_type: str) -> list[dict]:
+def fetch_list_by_type(
+    session: requests.Session, pref_code: str, gyosyu_type: str
+) -> tuple[list[dict], dict | None]:
     """指定都道府県・許可種別の解体工事業許可業者一覧を取得"""
     post = {
         "CMD": "search",
@@ -140,14 +146,16 @@ def fetch_list_by_type(session: requests.Session, pref_code: str, gyosyu_type: s
             if m:
                 license_code = m.group(1)
 
-        results.append({
-            "name": tds[3].get_text(strip=True),
-            "permit_number": tds[2].get_text(strip=True),
-            "representative_name": tds[4].get_text(strip=True),
-            "office_address": tds[6].get_text(strip=True),
-            "license_code": license_code,
-            "permit_type": GYOSYU_TYPE_LABELS.get(gyosyu_type, ""),
-        })
+        results.append(
+            {
+                "name": tds[3].get_text(strip=True),
+                "permit_number": tds[2].get_text(strip=True),
+                "representative_name": tds[4].get_text(strip=True),
+                "office_address": tds[6].get_text(strip=True),
+                "license_code": license_code,
+                "permit_type": GYOSYU_TYPE_LABELS.get(gyosyu_type, ""),
+            }
+        )
     return results, hidden_template
 
 

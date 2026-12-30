@@ -12,7 +12,11 @@
 | ORM                  | Prisma 7                |
 | DB                   | PostgreSQL 16           |
 | コンテナ             | Docker / Docker Compose |
-| パッケージマネージャ | pnpm                    |
+| パッケージマネージャ | pnpm / uv（Python）     |
+| lint・整形           | Biome / ruff            |
+| 型チェック           | tsc / ty（Python）      |
+| スペルチェック       | typos                   |
+| git フック           | prek                    |
 
 ## 起動
 
@@ -47,6 +51,19 @@ pnpm build        # ビルド
 pnpm db:migrate   # マイグレーション
 pnpm db:seed      # シード投入
 pnpm db:studio    # Prisma Studio
+
+pnpm lint         # TypeScript / CSS の lint（Biome）
+pnpm lint:py      # Python の lint（ruff）
+pnpm format:py    # Python の整形（ruff）
+pnpm typecheck:py # Python の型チェック（ty）
+pnpm spellcheck   # スペルチェック（typos）
+```
+
+Python のスクリプトとチェックには [uv](https://docs.astral.sh/uv/) が要る（git フックでも使う）。
+Python 本体と依存は `uv run` の初回に自動で入る。
+
+```bash
+uv run scripts/run_collect.py
 ```
 
 ## 構成
@@ -60,6 +77,8 @@ pnpm db:studio    # Prisma Studio
 ├── scripts/               # Python データ収集スクリプト
 ├── data/processed/        # 処理済みデータ（JSON / CSV）
 ├── prisma.config.ts
+├── pyproject.toml         # Python の依存と ruff / ty の設定
+├── prek.toml              # git フック
 ├── Dockerfile
 └── docker-compose.yml
 ```

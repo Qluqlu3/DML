@@ -7,6 +7,7 @@ data/raw/ に保存するスクリプト。
 import os
 import re
 import zipfile
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -59,7 +60,11 @@ def download_file(url: str, dest_path: str) -> None:
                 downloaded += len(chunk)
                 if total:
                     pct = downloaded / total * 100
-                    print(f"\r  {downloaded // (1024*1024)} MB / {total // (1024*1024)} MB ({pct:.1f}%)", end="", flush=True)
+                    print(
+                        f"\r  {downloaded // (1024 * 1024)} MB / {total // (1024 * 1024)} MB ({pct:.1f}%)",
+                        end="",
+                        flush=True,
+                    )
     print(f"\n  Saved: {dest_path}")
 
 
@@ -84,7 +89,9 @@ def main() -> None:
         # ② ページから URL を取得
         url = find_national_csv_url(DOWNLOAD_PAGE)
         if url is None:
-            raise RuntimeError("全国 CSV の URL が見つかりませんでした。ページ構造を確認してください。")
+            raise RuntimeError(
+                "全国 CSV の URL が見つかりませんでした。ページ構造を確認してください。"
+            )
         print(f"Found URL: {url}")
         download_file(url, zip_path)
 
